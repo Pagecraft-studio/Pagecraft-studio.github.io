@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#10111a"><title>Pagecraft — конструктор сайтов</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div id="welcome" class="welcome">
+    <div class="welcome-card">
+      <div class="brand-mark">P</div><div class="eyebrow">PAGECRAFT STUDIO</div>
+      <h1>Твой сайт начинается здесь.</h1>
+      <p>Создавай страницы визуально, проверяй результат в живом превью и экспортируй готовый сайт для GitHub Pages.</p>
+      <div class="welcome-actions"><button class="primary" id="startBlank">Создать новый проект <span>→</span></button><button class="secondary" id="openExisting">Открыть ZIP проекта</button></div>
+      <small>Проекты обрабатываются прямо в браузере. Ничего не отправляется на сервер.</small>
+    </div>
+  </div>
+  <header class="topbar">
+    <div class="brand"><div class="brand-mark small">P</div><span>pagecraft</span><i>STUDIO</i></div>
+    <div class="project-name"><span class="dot"></span><input id="projectName" value="Мой первый сайт" aria-label="Название проекта"></div>
+    <div class="top-actions">
+      <button class="top-btn" id="importBtn">↥ <span>Открыть ZIP</span></button>
+      <button class="top-btn" id="saveBtn">↓ <span>Сохранить проект</span></button>
+      <button class="primary compact" id="exportBtn">Экспорт сайта <span>↗</span></button>
+    </div>
+  </header>
+  <main class="workspace">
+    <aside class="sidebar left">
+      <div class="panel-heading"><div><span class="eyebrow">BUILD</span><h2>Элементы</h2></div><span class="plus">＋</span></div>
+      <p class="muted">Нажми на элемент, чтобы добавить его на страницу.</p>
+      <div class="element-grid">
+        <button class="element" data-add="heading"><b>H</b><span>Заголовок</span></button>
+        <button class="element" data-add="text"><b>¶</b><span>Текст</span></button>
+        <button class="element" data-add="button"><b>▣</b><span>Кнопка</span></button>
+        <button class="element" data-add="image"><b>▧</b><span>Изображение</span></button>
+        <button class="element" data-add="spacer"><b>↕</b><span>Отступ</span></button>
+        <button class="element" data-add="divider"><b>—</b><span>Разделитель</span></button>
+        <button class="element wide" data-add="section"><b>▤</b><span>Секция / контейнер</span></button>
+      </div>
+      <div class="panel-separator"></div>
+      <div class="panel-heading"><div><span class="eyebrow">LAYOUT</span><h2>Структура</h2></div></div>
+      <div id="layers" class="layers"></div>
+      <div class="sidebar-foot"><span class="status-light"></span> Все изменения сохранены локально</div>
+    </aside>
+    <section class="canvas-area">
+      <div class="canvas-toolbar">
+        <div class="view-tabs"><button class="view-tab active" data-view="desktop">▣ <span>Десктоп</span></button><button class="view-tab" data-view="tablet">▤ <span>Планшет</span></button><button class="view-tab" data-view="mobile">▯ <span>Телефон</span></button></div>
+        <div class="canvas-actions"><span class="muted" id="pageCount">1 страница</span><button id="undoBtn" title="Отменить">↶</button><button id="redoBtn" title="Повторить">↷</button><button class="play-btn" id="playBtn">▶ Запустить</button></div>
+      </div>
+      <div class="canvas-wrap">
+        <div class="canvas-shell desktop" id="canvasShell">
+          <div class="browser-bar"><div class="traffic"><i></i><i></i><i></i></div><div class="address">my-website.page</div><span>↻</span></div>
+          <div id="editorCanvas" class="editor-canvas"></div>
+        </div>
+        <div class="canvas-hint">Выбери элемент на странице, чтобы изменить его свойства</div>
+      </div>
+    </section>
+    <aside class="sidebar right">
+      <div class="panel-heading"><div><span class="eyebrow">CUSTOMIZE</span><h2>Настройки</h2></div><span class="gear">⚙</span></div>
+      <div id="emptyInspector" class="empty-inspector"><div class="empty-icon">✦</div><b>Ничего не выбрано</b><p>Выбери элемент на холсте или добавь новый из панели слева.</p></div>
+      <div id="inspector" class="inspector hidden"></div>
+      <div class="global-settings">
+        <div class="panel-separator"></div><div class="panel-heading"><div><span class="eyebrow">SITE SETTINGS</span><h2>Весь сайт</h2></div></div>
+        <label class="field"><span>Цвет фона</span><input type="color" id="siteBg" value="#ffffff"></label>
+        <label class="field"><span>Основной цвет</span><input type="color" id="siteAccent" value="#6558e8"></label>
+        <label class="field"><span>Шрифт</span><select id="siteFont"><option value="Inter, Arial, sans-serif">Современный</option><option value="Georgia, serif">С засечками</option><option value="Arial, sans-serif">Arial</option><option value="'Trebuchet MS', sans-serif">Trebuchet</option></select></label>
+      </div>
+      <div class="sidebar-foot right-foot">PAGECRAFT STUDIO <span>v1.0</span></div>
+    </aside>
+  </main>
+  <div id="previewOverlay" class="preview-overlay hidden">
+    <div class="preview-top"><div><span class="status-light"></span> Предпросмотр сайта</div><button id="closePreview">✕ Закрыть</button></div>
+    <iframe id="previewFrame" title="Предпросмотр сайта"></iframe>
+  </div>
+  <input type="file" id="zipInput" accept=".zip,application/zip" hidden>
+  <div id="toast" class="toast"></div>
+  <script src="app.js"></script>
+</body></html>
