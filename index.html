@@ -1,78 +1,118 @@
 <!doctype html>
 <html lang="ru">
 <head>
-  <meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-  <meta name="theme-color" content="#10111a"><title>Pagecraft — конструктор сайтов</title>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#0D1117">
+  <meta name="description" content="Pagecraft Studio — визуальный конструктор сайтов с предпросмотром и экспортом для GitHub Pages.">
+  <title>Pagecraft Studio — конструктор сайтов</title>
+  <link rel="icon" type="image/svg+xml" href="favicon.svg">
   <link rel="stylesheet" href="styles.css">
 </head>
 <body>
   <div id="welcome" class="welcome">
     <div class="welcome-card">
-      <div class="brand-mark">P</div><div class="eyebrow">PAGECRAFT STUDIO</div>
+      <div class="brand-mark welcome-mark" aria-hidden="true">
+        <svg viewBox="0 0 48 48"><path d="M24 5 5 15l19 10 19-10L24 5Z"/><path d="m5 23 19 10 19-10M5 31l19 10 19-10"/></svg>
+      </div>
+      <div class="eyebrow">PAGECRAFT STUDIO</div>
       <h1>Твой сайт начинается здесь.</h1>
       <p>Создавай страницы визуально, проверяй результат в живом превью и экспортируй готовый сайт для GitHub Pages.</p>
-      <div class="welcome-actions"><button class="primary" id="startBlank">Создать новый проект <span>→</span></button><button class="secondary" id="openExisting">Открыть ZIP проекта</button></div>
-      <small>Проекты обрабатываются прямо в браузере. Ничего не отправляется на сервер.</small>
+      <div class="welcome-actions">
+        <button class="primary" id="startBlank">Создать новый проект <span>→</span></button>
+        <button class="secondary" id="openExisting">Открыть ZIP проекта</button>
+      </div>
+      <small><span class="status-light"></span> Проекты обрабатываются прямо в браузере. Ничего не отправляется на сервер.</small>
     </div>
   </div>
+
   <header class="topbar">
-    <div class="brand"><div class="brand-mark small">P</div><span>pagecraft</span><i>STUDIO</i></div>
+    <div class="brand">
+      <div class="brand-mark small" aria-hidden="true"><svg viewBox="0 0 48 48"><path d="M24 5 5 15l19 10 19-10L24 5Z"/><path d="m5 23 19 10 19-10M5 31l19 10 19-10"/></svg></div>
+      <span>pagecraft</span><i>STUDIO</i>
+    </div>
     <div class="project-name"><span class="dot"></span><input id="projectName" value="Мой первый сайт" aria-label="Название проекта"></div>
     <div class="top-actions">
-      <button class="top-btn" id="importBtn">↥ <span>Открыть ZIP</span></button>
-      <button class="top-btn" id="saveBtn">↓ <span>Сохранить проект</span></button>
+      <button class="top-btn" id="importBtn"><span class="action-icon">↥</span><span>Открыть ZIP</span></button>
+      <button class="top-btn" id="saveBtn"><span class="action-icon">↓</span><span>Сохранить проект</span></button>
       <button class="primary compact" id="exportBtn">Экспорт сайта <span>↗</span></button>
     </div>
   </header>
+
   <main class="workspace">
-    <aside class="sidebar left">
-      <div class="panel-heading"><div><span class="eyebrow">BUILD</span><h2>Элементы</h2></div><span class="plus">＋</span></div>
+    <aside class="sidebar left" id="leftPanel" aria-label="Панель элементов">
+      <div class="panel-heading">
+        <div><span class="eyebrow">BUILD</span><h2>Элементы</h2></div>
+        <button class="icon-button drawer-close" data-close-panels aria-label="Закрыть панель">✕</button>
+        <span class="panel-symbol">✳</span>
+      </div>
       <p class="muted">Нажми на элемент, чтобы добавить его на страницу.</p>
       <div class="element-grid">
-        <button class="element" data-add="heading"><b>H</b><span>Заголовок</span></button>
-        <button class="element" data-add="text"><b>¶</b><span>Текст</span></button>
-        <button class="element" data-add="button"><b>▣</b><span>Кнопка</span></button>
-        <button class="element" data-add="image"><b>▧</b><span>Изображение</span></button>
-        <button class="element" data-add="spacer"><b>↕</b><span>Отступ</span></button>
-        <button class="element" data-add="divider"><b>—</b><span>Разделитель</span></button>
-        <button class="element wide" data-add="section"><b>▤</b><span>Секция / контейнер</span></button>
+        <button class="element" data-add="heading"><b>H</b><span>Заголовок</span><span class="element-plus">＋</span></button>
+        <button class="element" data-add="text"><b>¶</b><span>Текст</span><span class="element-plus">＋</span></button>
+        <button class="element" data-add="button"><b>▣</b><span>Кнопка</span><span class="element-plus">＋</span></button>
+        <button class="element" data-add="image"><b>▧</b><span>Изображение</span><span class="element-plus">＋</span></button>
+        <button class="element" data-add="spacer"><b>↕</b><span>Отступ</span><span class="element-plus">＋</span></button>
+        <button class="element" data-add="divider"><b>—</b><span>Разделитель</span><span class="element-plus">＋</span></button>
+        <button class="element wide" data-add="section"><b>▤</b><span>Секция / контейнер</span><span class="element-plus">＋</span></button>
       </div>
       <div class="panel-separator"></div>
-      <div class="panel-heading"><div><span class="eyebrow">LAYOUT</span><h2>Структура</h2></div></div>
+      <div class="panel-heading"><div><span class="eyebrow">LAYOUT</span><h2>Структура</h2></div><span class="muted tiny" id="layerCount">0 элементов</span></div>
       <div id="layers" class="layers"></div>
       <div class="sidebar-foot"><span class="status-light"></span> Все изменения сохранены локально</div>
     </aside>
+
     <section class="canvas-area">
       <div class="canvas-toolbar">
-        <div class="view-tabs"><button class="view-tab active" data-view="desktop">▣ <span>Десктоп</span></button><button class="view-tab" data-view="tablet">▤ <span>Планшет</span></button><button class="view-tab" data-view="mobile">▯ <span>Телефон</span></button></div>
-        <div class="canvas-actions"><span class="muted" id="pageCount">1 страница</span><button id="undoBtn" title="Отменить">↶</button><button id="redoBtn" title="Повторить">↷</button><button class="play-btn" id="playBtn">▶ Запустить</button></div>
+        <div class="view-tabs">
+          <button class="view-tab active" data-view="desktop"><span class="view-icon">▣</span><span>Десктоп</span></button>
+          <button class="view-tab" data-view="tablet"><span class="view-icon">▤</span><span>Планшет</span></button>
+          <button class="view-tab" data-view="mobile"><span class="view-icon">▯</span><span>Телефон</span></button>
+        </div>
+        <div class="canvas-actions">
+          <span class="muted" id="pageCount">1 страница</span>
+          <button class="icon-button" id="undoBtn" title="Отменить" aria-label="Отменить">↶</button>
+          <button class="icon-button" id="redoBtn" title="Повторить" aria-label="Повторить">↷</button>
+          <button class="play-btn" id="playBtn"><span>▶</span> Запустить</button>
+        </div>
       </div>
       <div class="canvas-wrap">
         <div class="canvas-shell desktop" id="canvasShell">
-          <div class="browser-bar"><div class="traffic"><i></i><i></i><i></i></div><div class="address">my-website.page</div><span>↻</span></div>
+          <div class="browser-bar"><div class="traffic"><i></i><i></i><i></i></div><div class="address"><span>⌘</span> my-website.page</div><span class="browser-refresh">↻</span></div>
           <div id="editorCanvas" class="editor-canvas"></div>
         </div>
-        <div class="canvas-hint">Выбери элемент на странице, чтобы изменить его свойства</div>
+        <div class="canvas-hint"><span class="hint-dot"></span> Выбери элемент на странице, чтобы изменить его свойства</div>
       </div>
     </section>
-    <aside class="sidebar right">
-      <div class="panel-heading"><div><span class="eyebrow">CUSTOMIZE</span><h2>Настройки</h2></div><span class="gear">⚙</span></div>
+
+    <aside class="sidebar right" id="rightPanel" aria-label="Настройки элемента">
+      <div class="panel-heading"><div><span class="eyebrow">CUSTOMIZE</span><h2>Настройки</h2></div><button class="icon-button drawer-close" data-close-panels aria-label="Закрыть панель">✕</button><span class="panel-symbol">⚙</span></div>
       <div id="emptyInspector" class="empty-inspector"><div class="empty-icon">✦</div><b>Ничего не выбрано</b><p>Выбери элемент на холсте или добавь новый из панели слева.</p></div>
       <div id="inspector" class="inspector hidden"></div>
       <div class="global-settings">
         <div class="panel-separator"></div><div class="panel-heading"><div><span class="eyebrow">SITE SETTINGS</span><h2>Весь сайт</h2></div></div>
         <label class="field"><span>Цвет фона</span><input type="color" id="siteBg" value="#ffffff"></label>
-        <label class="field"><span>Основной цвет</span><input type="color" id="siteAccent" value="#6558e8"></label>
+        <label class="field"><span>Основной цвет</span><input type="color" id="siteAccent" value="#22d3ee"></label>
         <label class="field"><span>Шрифт</span><select id="siteFont"><option value="Inter, Arial, sans-serif">Современный</option><option value="Georgia, serif">С засечками</option><option value="Arial, sans-serif">Arial</option><option value="'Trebuchet MS', sans-serif">Trebuchet</option></select></label>
       </div>
-      <div class="sidebar-foot right-foot">PAGECRAFT STUDIO <span>v1.0</span></div>
+      <div class="sidebar-foot right-foot">PAGECRAFT STUDIO <span>v1.1</span></div>
     </aside>
   </main>
+
+  <div id="mobileBackdrop" class="mobile-backdrop" data-close-panels></div>
+  <nav class="mobile-dock" aria-label="Инструменты редактора">
+    <button data-mobile-panel="left"><span>▦</span><small>Элементы</small></button>
+    <button data-mobile-layers><span>☷</span><small>Слои</small></button>
+    <button data-mobile-panel="right"><span>⚙</span><small>Свойства</small></button>
+    <button id="mobilePlay"><span>▶</span><small>Превью</small></button>
+  </nav>
+
   <div id="previewOverlay" class="preview-overlay hidden">
-    <div class="preview-top"><div><span class="status-light"></span> Предпросмотр сайта</div><button id="closePreview">✕ Закрыть</button></div>
+    <div class="preview-top"><div><span class="status-light"></span> Предпросмотр сайта</div><button id="closePreview">✕ <span>Закрыть</span></button></div>
     <iframe id="previewFrame" title="Предпросмотр сайта"></iframe>
   </div>
   <input type="file" id="zipInput" accept=".zip,application/zip" hidden>
-  <div id="toast" class="toast"></div>
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
   <script src="app.js"></script>
-</body></html>
+</body>
+</html>

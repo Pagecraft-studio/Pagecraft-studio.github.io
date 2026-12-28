@@ -1,14 +1,14 @@
 const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
-const state={name:"Мой первый сайт",bg:"#ffffff",accent:"#6558e8",font:"Inter, Arial, sans-serif",nodes:[],selected:null,history:[],future:[],preview:false};
+const state={name:"Мой первый сайт",bg:"#ffffff",accent:"#22D3EE",font:"Inter, Arial, sans-serif",nodes:[],selected:null,history:[],future:[],preview:false};
 const uid=()=>Math.random().toString(36).slice(2,10);
 const defaults={
  heading:{type:"heading",text:"Создавай что-то прекрасное",size:42,color:"#20212a",align:"left",weight:"800",margin:18},
  text:{type:"text",text:"Это твой новый сайт. Нажми на этот текст и напиши здесь что-нибудь своё. Меняй стиль, добавляй элементы и смотри результат в реальном времени.",size:16,color:"#626575",align:"left",margin:18},
- button:{type:"button",text:"Узнать больше",url:"#",size:14,color:"#ffffff",bg:"#6558e8",align:"left",margin:18},
+ button:{type:"button",text:"Узнать больше",url:"#",size:14,color:"#08212a",bg:"#22D3EE",align:"left",margin:18},
  image:{type:"image",url:"https://images.unsplash.com/photo-1497366754035-f200968a6e72?w=1200",alt:"Изображение",width:100,margin:18},
  spacer:{type:"spacer",height:40},
  divider:{type:"divider",color:"#e5e6eb",margin:22},
- section:{type:"section",text:"Новая секция",bg:"#f4f4fa",padding:24,margin:20}
+ section:{type:"section",text:"Новая секция",bg:"#eff7f9",padding:24,margin:20}
 };
 function snapshot(){state.history.push(JSON.stringify({nodes:state.nodes,selected:state.selected,bg:state.bg,accent:state.accent,font:state.font}));if(state.history.length>60)state.history.shift();state.future=[]}
 function restore(raw){const x=JSON.parse(raw);Object.assign(state,x);render()}
@@ -23,16 +23,19 @@ case"spacer":s=`<div ${common} style="height:${n.height}px"></div>`;break;
 case"divider":s=`<hr ${common} style="border:0;border-top:1px solid ${n.color};margin:0 0 ${n.margin}px">`;break;
 case"section":s=`<section ${common} style="background:${n.bg};padding:${n.padding}px;margin-bottom:${n.margin}px;border-radius:12px"><h2 style="margin:0;color:#252633;font-size:22px">${esc(n.text)}</h2><p style="color:#666;line-height:1.6;margin:10px 0 0">Добавь сюда элементы, чтобы оформить отдельный блок страницы.</p></section>`;break}
 return s}
+function isMobile(){return window.matchMedia("(max-width: 860px)").matches}
+function openMobilePanel(which){if(!isMobile())return;const left=$("#leftPanel"),right=$("#rightPanel");left.classList.toggle("mobile-open",which==="left");right.classList.toggle("mobile-open",which==="right");$("#mobileBackdrop").classList.add("show");document.body.classList.add("drawer-open");$$(".mobile-dock button").forEach(b=>b.classList.toggle("active",b.dataset.mobilePanel===which||(which==="left"&&b.hasAttribute("data-mobile-layers"))))}
+function closeMobilePanels(){ $("#leftPanel").classList.remove("mobile-open");$("#rightPanel").classList.remove("mobile-open");$("#mobileBackdrop").classList.remove("show");document.body.classList.remove("drawer-open");$$(".mobile-dock button").forEach(b=>b.classList.remove("active")) }
 function renderCanvasAndLayers(){const c=$("#editorCanvas");c.style.background=state.bg;c.style.fontFamily=state.font;c.innerHTML=state.nodes.length?state.nodes.map(n=>elementHTML(n,true)).join(""):`<div style="text-align:center;padding:90px 20px;color:#a4a6b1"><div style="font-size:35px;margin-bottom:12px">✦</div><b style="color:#646777">Твой холст пока пуст</b><p style="font-size:12px">Добавь первый элемент с панели слева</p></div>`;
-$$(".editor-node").forEach(el=>el.addEventListener("click",e=>{e.preventDefault();e.stopPropagation();state.selected=el.dataset.id;render()}));
-$("#layers").innerHTML=state.nodes.map(n=>`<div class="layer ${state.selected===n.id?"active":""}" data-layer="${n.id}"><span class="layer-icon">${({heading:"H",text:"¶",button:"▣",image:"▧",spacer:"↕",divider:"—",section:"▤"})[n.type]}</span><span class="layer-name">${esc(n.text||({image:"Изображение",spacer:"Отступ",divider:"Разделитель"}[n.type]))}</span><span class="layer-type">${n.type}</span></div>`).join("")||`<p class="muted">Здесь появятся добавленные элементы.</p>`;
-$$(".layer").forEach(el=>el.onclick=()=>{state.selected=el.dataset.layer;render()})}
+$$(".editor-node").forEach(el=>el.addEventListener("click",e=>{e.preventDefault();e.stopPropagation();state.selected=el.dataset.id;render();if(isMobile())openMobilePanel("right")}));
+$("#layerCount").textContent=state.nodes.length===1?"1 элемент":state.nodes.length>=2&&state.nodes.length<=4?`${state.nodes.length} элемента`:`${state.nodes.length} элементов`;$("#layers").innerHTML=state.nodes.map(n=>`<div class="layer ${state.selected===n.id?"active":""}" data-layer="${n.id}"><span class="layer-icon">${({heading:"H",text:"¶",button:"▣",image:"▧",spacer:"↕",divider:"—",section:"▤"})[n.type]}</span><span class="layer-name">${esc(n.text||({image:"Изображение",spacer:"Отступ",divider:"Разделитель"}[n.type]))}</span><span class="layer-type">${n.type}</span></div>`).join("")||`<p class="muted">Здесь появятся добавленные элементы.</p>`;
+$$(".layer").forEach(el=>el.onclick=()=>{state.selected=el.dataset.layer;render();if(isMobile())openMobilePanel("right")})}
 function render(){renderCanvasAndLayers();
 $("#emptyInspector").classList.toggle("hidden",!!selected());$("#inspector").classList.toggle("hidden",!selected());if(selected())renderInspector();
 $("#siteBg").value=state.bg;$("#siteAccent").value=state.accent;$("#siteFont").value=state.font;$("#projectName").value=state.name}
 function selected(){return state.nodes.find(n=>n.id===state.selected)}
 function field(label,key,type="text",opts={}){let n=selected(),v=n[key]??"";if(type==="textarea")return `<label class="field">${label}<textarea data-prop="${key}">${esc(v)}</textarea></label>`;if(type==="select")return `<label class="field">${label}<select data-prop="${key}">${opts.values.map(([a,b])=>`<option value="${a}" ${v===a?"selected":""}>${b}</option>`).join("")}</select></label>`;return `<label class="field">${label}<input data-prop="${key}" type="${type}" value="${esc(v)}" ${opts.min!==undefined?`min="${opts.min}"`:""} ${opts.max!==undefined?`max="${opts.max}"`:""}></label>`}
-function renderInspector(){let n=selected(),h=`<div class="inspector-title">✦ ${({heading:"Заголовок",text:"Текст",button:"Кнопка",image:"Изображение",spacer:"Отступ",divider:"Разделитель",section:"Секция"})[n.type]}</div>`;
+function renderInspector(){let n=selected(),h=`<div class="inspector-title">${({heading:"Заголовок",text:"Текст",button:"Кнопка",image:"Изображение",spacer:"Отступ",divider:"Разделитель",section:"Секция"})[n.type]}</div>`;
 if(["heading","text","section","button"].includes(n.type))h+=field("Содержимое","text","textarea");
 if(n.type==="button")h+=field("Ссылка при нажатии","url");
 if(n.type==="image"){h+=field("URL изображения","url")+field("Описание (alt)","alt")}
@@ -60,18 +63,22 @@ function download(blob,name){let a=document.createElement("a"),u=URL.createObjec
 function projectData(){return JSON.stringify({format:"pagecraft-project",version:1,name:state.name,bg:state.bg,accent:state.accent,font:state.font,nodes:state.nodes},null,2)}
 async function unzip(file){let b=await file.arrayBuffer(),v=new DataView(b),u=new Uint8Array(b),e=new TextDecoder();let end=-1;for(let i=u.length-22;i>=Math.max(0,u.length-65558);i--)if(v.getUint32(i,true)===0x06054b50){end=i;break}if(end<0)throw Error("Не найден ZIP-архив");let count=v.getUint16(end+10,true),p=v.getUint32(end+16,true),out={};for(let k=0;k<count;k++){if(v.getUint32(p,true)!==0x02014b50)throw Error("Повреждён ZIP");let method=v.getUint16(p+10,true),size=v.getUint32(p+24,true),nl=v.getUint16(p+28,true),el=v.getUint16(p+30,true),cl=v.getUint16(p+32,true),off=v.getUint32(p+42,true),name=e.decode(u.slice(p+46,p+46+nl));p+=46+nl+el+cl;if(name.endsWith("/"))continue;let ln=v.getUint16(off+26,true),le=v.getUint16(off+28,true),start=off+30+ln+le,raw=u.slice(start,start+v.getUint32(off+18,true));let data=method===0?raw:method===8?new Uint8Array(await new Response(new Blob([raw]).stream().pipeThrough(new DecompressionStream("deflate-raw"))).arrayBuffer()):null;if(!data)throw Error("Неподдерживаемый метод сжатия");out[name]=data.length>0?e.decode(data):""}return out}
 function toast(msg){let t=$("#toast");t.textContent=msg;t.classList.add("show");setTimeout(()=>t.classList.remove("show"),2400)}
-$$("[data-add]").forEach(b=>b.onclick=()=>add(b.dataset.add));
+$$("[data-add]").forEach(b=>b.onclick=()=>{add(b.dataset.add);if(isMobile()){closeMobilePanels();openMobilePanel("right")}});
 $("#startBlank").onclick=()=>{$("#welcome").classList.add("hidden");if(!state.nodes.length){add("heading");add("text");add("button")}};
 $("#openExisting").onclick=$("#importBtn").onclick=()=>$("#zipInput").click();
-$("#zipInput").onchange=async e=>{let f=e.target.files[0];if(!f)return;try{let z=await unzip(f),raw=z["project.json"];if(!raw)throw Error("В архиве нет project.json. Загрузи ZIP, скачанный из Pagecraft.");let p=JSON.parse(raw);if(p.format!=="pagecraft-project")throw Error("Это не проект Pagecraft");Object.assign(state,{name:p.name||"Импортированный проект",bg:p.bg||"#fff",accent:p.accent||"#6558e8",font:p.font||"Inter, Arial, sans-serif",nodes:p.nodes||[],selected:null,history:[],future:[]});$("#welcome").classList.add("hidden");render();toast("Проект успешно загружен")}catch(err){toast(err.message)}e.target.value=""};
+$("#zipInput").onchange=async e=>{let f=e.target.files[0];if(!f)return;try{let z=await unzip(f),raw=z["project.json"];if(!raw)throw Error("В архиве нет project.json. Загрузи ZIP, скачанный из Pagecraft.");let p=JSON.parse(raw);if(p.format!=="pagecraft-project")throw Error("Это не проект Pagecraft");Object.assign(state,{name:p.name||"Импортированный проект",bg:p.bg||"#fff",accent:p.accent||"#22D3EE",font:p.font||"Inter, Arial, sans-serif",nodes:p.nodes||[],selected:null,history:[],future:[]});$("#welcome").classList.add("hidden");render();toast("Проект успешно загружен")}catch(err){toast(err.message)}e.target.value=""};
 $("#saveBtn").onclick=()=>download(zipStore({"project.json":projectData(),"README.txt":"Проект Pagecraft. Для продолжения работы откройте ZIP в Pagecraft Studio на GitHub Pages."}),`${state.name.replace(/[^\wа-яё-]+/gi,"-")}-project.zip`);
 $("#exportBtn").onclick=()=>download(zipStore({"index.html":siteHTML(),"style.css":cssForExport(),"README.txt":"Готовый статический сайт. Загрузите содержимое этой папки в репозиторий GitHub Pages."}),`${state.name.replace(/[^\wа-яё-]+/gi,"-")}-website.zip`);
-$("#playBtn").onclick=preview;$("#closePreview").onclick=()=>$("#previewOverlay").classList.add("hidden");
+$("#playBtn").onclick=preview;$("#mobilePlay").onclick=preview;$("#closePreview").onclick=()=>$("#previewOverlay").classList.add("hidden");
 $$(".view-tab").forEach(b=>b.onclick=()=>{$$(".view-tab").forEach(x=>x.classList.toggle("active",x===b));$("#canvasShell").className="canvas-shell "+b.dataset.view});
 $("#siteBg").oninput=e=>{snapshot();state.bg=e.target.value;render()};$("#siteAccent").oninput=e=>{snapshot();state.accent=e.target.value;render()};$("#siteFont").onchange=e=>{snapshot();state.font=e.target.value;render()};
 $("#undoBtn").onclick=()=>{if(!state.history.length)return;state.future.push(JSON.stringify({nodes:state.nodes,selected:state.selected,bg:state.bg,accent:state.accent,font:state.font}));restore(state.history.pop())};
 $("#redoBtn").onclick=()=>{if(!state.future.length)return;state.history.push(JSON.stringify({nodes:state.nodes,selected:state.selected,bg:state.bg,accent:state.accent,font:state.font}));restore(state.future.pop())};
 $("#projectName").onchange=e=>state.name=e.target.value;
 $("#editorCanvas").onclick=e=>{if(e.target.id==="editorCanvas"){state.selected=null;render()}};
+$$("[data-mobile-panel]").forEach(b=>b.onclick=()=>openMobilePanel(b.dataset.mobilePanel));
+$("[data-mobile-layers]").onclick=()=>{openMobilePanel("left");setTimeout(()=>$("#layers").scrollIntoView({behavior:"smooth",block:"start"}),100)};
+$$("[data-close-panels]").forEach(b=>b.addEventListener("click",closeMobilePanels));
+window.addEventListener("resize",()=>{if(!isMobile())closeMobilePanels()});
 document.addEventListener("keydown",e=>{if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==="s"){e.preventDefault();$("#saveBtn").click()}if(e.key==="Escape")$("#previewOverlay").classList.add("hidden")});
 render();
